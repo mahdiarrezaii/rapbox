@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موزیک‌فا | دانلود آهنگ</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, sans-serif; }
+
+    body {
+      margin: 0;
+      background: #0a0a12;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 0, 200, 0.15), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(0, 200, 255, 0.15), transparent 40%);
+      color: #fff;
+      direction: rtl;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ===== صفحه ورود ===== */
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #12002e, #001a2e, #2e002e);
+    }
+
+    .login-box {
+      background: rgba(15, 15, 30, 0.9);
+      padding: 30px;
+      border-radius: 18px;
+      width: 330px;
+      text-align: center;
+      border: 1.5px solid #ff00c8;
+      box-shadow:
+        0 0 15px #ff00c8,
+        0 0 35px rgba(255, 0, 200, 0.4),
+        inset 0 0 15px rgba(255, 0, 200, 0.2);
+      animation: neonPulse 2.5s infinite alternate;
+    }
+
+    @keyframes neonPulse {
+      from {
+        box-shadow:
+          0 0 15px #ff00c8,
+          0 0 35px rgba(255, 0, 200, 0.4),
+          inset 0 0 15px rgba(255, 0, 200, 0.2);
+      }
+      to {
+        box-shadow:
+          0 0 25px #ff00c8,
+          0 0 55px rgba(255, 0, 200, 0.7),
+          inset 0 0 25px rgba(255, 0, 200, 0.35);
+      }
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #00e5ff;
+      text-shadow: 0 0 10px #00e5ff, 0 0 25px #00e5ff;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 11px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      border: 1.5px solid #00e5ff;
+      background: #0a0a1a;
+      color: #fff;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .login-box input:focus { box-shadow: 0 0 15px #00e5ff; }
+
+    .login-box button {
+      width: 100%;
+      padding: 11px;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, #ff00c8, #00e5ff);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 0 15px rgba(255, 0, 200, 0.6);
+    }
+
+    .login-box button:hover {
+      box-shadow: 0 0 20px #ff00c8, 0 0 40px #00e5ff;
+      transform: scale(1.03);
+    }
+
+    .error { color: #ff4d6d; margin-top: 8px; text-shadow: 0 0 8px #ff4d6d; }
+
+    /* ===== هدر ===== */
+    header {
+      background: rgba(10, 10, 25, 0.85);
+      padding: 18px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1.5px solid #ff00c8;
+      box-shadow: 0 0 20px rgba(255, 0, 200, 0.4);
+    }
+
+    header h1 {
+      color: #ff00c8;
+      margin: 0;
+      text-shadow:
+        0 0 10px #ff00c8,
+        0 0 25px #ff00c8,
+        0 0 45px rgba(255, 0, 200, 0.6);
+    }
+
+    #searchBox {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1.5px solid #00e5ff;
+      background: #0a0a1a;
+      color: #fff;
+      outline: none;
+      width: 230px;
+      transition: 0.2s;
+    }
+
+    #searchBox:focus { box-shadow: 0 0 15px #00e5ff; }
+
+    /* ===== گرید آهنگ‌ها ===== */
+    .songs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 22px;
+      padding: 30px;
+    }
+
+    .song-card {
+      background: rgba(20, 20, 40, 0.8);
+      border-radius: 15px;
+      padding: 14px;
+      text-align: center;
+      transition: 0.3s;
+      border: 1.5px solid rgba(0, 229, 255, 0.4);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+    }
+
+    .song-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      border-color: #ff00c8;
+      box-shadow: 0 0 20px #ff00c8, 0 0 45px rgba(255, 0, 200, 0.5);
+    }
+
+    .song-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #1a1a30;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+    }
+
+    .song-card h4 {
+      margin: 5px 0;
+      color: #00e5ff;
+      text-shadow: 0 0 8px #00e5ff;
+    }
+
+    .song-card p {
+      font-size: 12px;
+      color: #b8b8d0;
+      margin: 0 0 12px;
+    }
+
+    /* ===== پلیر ===== */
+    audio {
+      width: 100%;
+      margin: 8px 0;
+      border-radius: 10px;
+      filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.6));
+    }
+
+    /* ===== دکمه دانلود ===== */
+    .download-btn {
+      display: inline-block;
+      padding: 9px 18px;
+      background: linear-gradient(90deg, #ff00c8, #7a00ff);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: 0.25s;
+      box-shadow: 0 0 12px rgba(255, 0, 200, 0.6);
+      margin-top: 6px;
+    }
+
+    .download-btn:hover {
+      box-shadow: 0 0 20px #ff00c8, 0 0 40px #7a00ff;
+      transform: scale(1.06);
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: #999;
+      font-size: 13px;
+      text-shadow: 0 0 5px rgba(0, 229, 255, 0.4);
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a12; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#ff00c8, #00e5ff);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== صفحه ورود ===== -->
+  <div id="loginPage" class="login-page">
+    <div class="login-box">
+      <h2>🎵 ورود به موزیک‌فا</h2>
+      <input type="password" id="loginPass" placeholder="رمز عبور را وارد کنید" />
+      <button onclick="checkLogin()">ورود</button>
+      <p id="loginError" class="error"></p>
+    </div>
+  </div>
+
+  <!-- ===== صفحه اصلی ===== -->
+  <div id="mainPage" class="hidden">
+    <header>
+      <h1>🎵 موزیک‌فا</h1>
+      <input type="text" id="searchBox" placeholder="جستجوی آهنگ..." oninput="renderSongs()" />
+    </header>
+
+    <main>
+      <div id="songsContainer" class="songs-grid"></div>
+    </main>
+
+    <footer>
+      <p>make by mahdiar rezaii</p>
+    </footer>
+  </div>
+
+  <script>
+    /* ====== رمز ورود ====== */
+    const PASSWORD = "رپ";
+
+    /* ====== ۱۰ آهنگ پیش‌فرض ====== */
+    /* 📌 آدرس‌ها رو با آدرس واقعی فایل‌های MP3 خودت جایگزین کن */
+    const SONGS = [
+      {
+        title: "تهران",
+        artist: "تهی پیشرو",
+        url: "https://mahdiarrezaii.github.io/song3/tohi pishro - Tehran.mp3",
+        cover: "https://mahdiarrezaii.github.io/Jpg/file_000000005f2c81f49b9de548c0ea3c74.png"
+      },
+      {
+        title: "حله",
+        artist: "ریمیکس",
+        url: "https://mahdiarrezaii.github.io/song3/Tataloo & Ho3ein & Tohi & Reza Pishro - Halle.mp3",
+        cover: "https://mahdiarrezaii.github.io/Jpg/file_000000005f2c81f49b9de548c0ea3c74.png"
+      },
+      {
+        title: "قابیل",
+        artist: "پیشرو ",
+        url: "https://mahdiarrezaii.github.io/song3/Reza Pishro - Qabil.mp3",
+        cover: "https://mahdiarrezaii.github.io/Jpg/file_000000005f2c81f49b9de548c0ea3c74.png"
+      },
+      {
+        title: "جهنم",
+        artist: "ریمیکس",
+        url: "https://mahdiarrezaii.github.io/song3/Jahanam [ GisoMusic.com ].mp3",
+        cover: "https://mahdiarrezaii.github.io/Jpg/file_000000005f2c81f49b9de548c0ea3c74.png"
+      },
+      {
+        title: "هایلوکس",
+        artist: "ریمیکس",
+        url: "https://mahdiarrezaii.github.io/song3/Hilux [ GisoMusic.com ].mp3",
+        cover: "https://mahdiarrezaii.github.io/Jpg/file_000000005f2c81f49b9de548c0ea3c74.png"
+      },
+      {
+        title: "حله",
+        artist: "هیچکس حصین پیشرو تتلو",
+        url: "https://mahdiarrezaii.github.io/song3/Hichkas & Hossein & Pishro - Habs (Remix Mohammad Ali Entesari).mp3",
+        cover: "https://mahdiarrezaii.github.io/Jpg/file_000000005f2c81f49b9de548c0ea3c74.png"
+      },
+      {
+        title: "بهشت",
+        artist: "تتلو",
+        url: "https://mahdiarrezaii.github.io/song3/Behesht [ GisoMusic.com ].mp3",
+        cover: "https://mahdiarrezaii.github.io/Jpg/file_000000005f2c81f49b9de548c0ea3c74.png"
+      },
+      {
+        title: "میری تو لک",
+        artist: "پیشرو حصین",
+        url: "https://mahdiarrezaii.github.io/song3/Bazi Vaghta Miri To Lak.mp3",
+        cover: "https://mahdiarrezaii.github.io/Jpg/file_000000005f2c81f49b9de548c0ea3c74.png"
+      },
+      {
+        title: "انفرادی",
+        artist: "ریمیکس",
+        url: "https://mahdiarrezaii.github.io/song3/Amir Yal & Dj Sajjad - Enferdi.mp3",
+        cover: "https://mahdiarrezaii.github.io/Jpg/file_000000005f2c81f49b9de548c0ea3c74.png"
+      },
+      {
+        title: "عیدی ",
+        artist: "ریمیکس",
+        url: "https://mahdiarrezaii.github.io/song3/Addi (1).mp3",
+        cover: "https://mahdiarrezaii.github.io/Jpg/file_000000005f2c81f49b9de548c0ea3c74.png"
+      }
+    ];
+
+    /* ====== ورود ====== */
+    function checkLogin() {
+      const pass = document.getElementById("loginPass").value.trim();
+      if (pass === PASSWORD) {
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("mainPage").classList.remove("hidden");
+        renderSongs();
+      } else {
+        document.getElementById("loginError").textContent = "رمز اشتباه است!";
+      }
+    }
+
+    /* ====== نمایش آهنگ‌ها ====== */
+    function renderSongs() {
+      const container = document.getElementById("songsContainer");
+      const search = (document.getElementById("searchBox").value || "").trim();
+      container.innerHTML = "";
+
+      const filtered = SONGS.filter(s =>
+        s.title.toLowerCase().includes(search.toLowerCase()) ||
+        s.artist.toLowerCase().includes(search.toLowerCase())
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#888;">هیچ آهنگی یافت نشد 🎵</p>`;
+        return;
+      }
+
+      filtered.forEach((song) => {
+        const card = document.createElement("div");
+        card.className = "song-card";
+        card.innerHTML = `
+          <img src="${song.cover}"
+               onerror="this.src='https://via.placeholder.com/240x165?text=Music'" />
+          <h4>${song.title}</h4>
+          <p>${song.artist}</p>
+          <audio controls preload="none">
+            <source src="${song.url}" type="audio/mpeg" />
+            مرورگر شما از پخش صدا پشتیبانی نمی‌کند.
+          </audio>
+          <a class="download-btn" href="${song.url}" download>⬇️ دانلود</a>
+        `;
+        container.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
